@@ -199,10 +199,10 @@ def montar_listas():
     print("EUA..."); eua = lista_eua()
     print("Brasil..."); br = lista_brasil()
     print("Cripto..."); cr = yahoo_cripto(lista_cripto())
-    L = {"brasil": br, "eua": eua, "cripto": cr}
+    L = {"brasil": br, "eua": eua, "cripto": cr, "_data": str(pd.Timestamp.now("UTC").date())}
     # brasil: mantém os 300 mais líquidos (brapi) como candidatos; o corte final em 200 é feito pelo volume de 30 dias do Yahoo
     json.dump(L, open(os.path.join(PASTA, "listas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("listas:", {k: len(v) for k, v in L.items()})
+    print("listas:", {k: len(v) for k, v in L.items() if k in MERCADOS})
     return L
 
 
@@ -308,7 +308,10 @@ if __name__ == "__main__":
     if "--auto" in a:        # chamada pela rotina da plataforma: decide sozinho o que precisa rodar
         agora = pd.Timestamp.now("UTC")
         fl, fn = os.path.join(PASTA, "listas.json"), os.path.join(PASTA, "linhas.json")
-        velha = (not os.path.exists(fl)) or (agora.timestamp() - os.path.getmtime(fl) > 7 * 86400 and agora.weekday() >= 5)
+        # a data da lista vem de dentro do arquivo (a data do arquivo muda a cada checkout); refaz se faltar ou tiver 6 dias ou mais
+        try: dl = pd.Timestamp(json.load(open(fl, encoding="utf-8"))["_data"])
+        except Exception: dl = None
+        velha = dl is None or (agora.tz_localize(None).normalize() - dl).days >= 6
         feito_hoje = os.path.exists(fn) and json.load(open(fn, encoding="utf-8")).get("gerado", "")[:10] == str(agora.date())
         apos_fechamento = agora.hour >= 22 or not os.path.exists(fn)
         if velha: L = montar_listas()
