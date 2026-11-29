@@ -345,13 +345,13 @@ def _novas_ops():
         return 0
 
 
-ESCONDER_MENU = {"Brasil", "EUA", "Cripto", "Momento", "Opções"}   # abrem pela janela de cada ativo, na página Ativos
+ESCONDER_MENU = set()   # itens do menu a esconder (vazio: todos aparecem)
 
 
 def cabeca(titulo, paginas, atual):
     agora = dt.datetime.now(BRT)
     n_ops = _novas_ops()
-    ICO = {"Todos": "☰", "Ativos": "≣", "Cripto": "₿", "Brasil": "R$", "EUA": "$", "Opções": "◔", "Dados gerais": "◍", "Oscilações": "↕", "Spread": "⇄", "Mapa": "▦", "Trades": "⇆", "Momento": "◐", "Momento Cripto": "₿", "Baleias": "🐋", "Operações": "⚡", "Carteiras": "🏆", "Baleias TradeFi": "🏛", "Gráficos": "▤"}
+    ICO = {"Todos": "☰", "Cotações": "≣", "Cripto": "₿", "Brasil": "R$", "EUA": "$", "Opções": "◔", "Dados gerais": "◍", "Oscilações": "↕", "Spread": "⇄", "Mapa": "▦", "Trades": "⇆", "Momento": "◐", "Momento Cripto": "₿", "Baleias": "🐋", "Operações": "⚡", "Carteiras": "🏆", "Baleias TradeFi": "🏛", "Gráficos": "▤"}
     GRP = {"Oscilações": "Análises", "Momento Cripto": "Cripto", "Baleias": "Cripto", "Operações": "Cripto", "Carteiras": "Cripto", "Baleias TradeFi": "Cripto", "Gráficos": "Outros"}
     vistos = set()
     nav = ""
