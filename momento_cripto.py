@@ -727,7 +727,7 @@ function build(){var L=R.slice().sort(function(a,b){return (b.ger==null?-1:b.ger
  L.forEach(function(r){h+='<tr class=mr data-i="'+r.i+'"><td class=mo-n><b>'+r.n+' <span class=mu style="font-weight:500">· '+r.nome+'</span></b><small>'+r.s+'</small></td><td>'+sf(r.t1)+'</td><td>'+(r.fu?sf(r.fu):'<span class=mu>–</span>')+'</td><td>'+(r.se?sf(r.se):'<span class=mu>–</span>')+'</td><td>'+sf({sc:r.ger})+'</td></tr>'});
  document.getElementById('mo').innerHTML=h+'</tbody></table>'}
 document.addEventListener('click',function(e){var t=e.target;
- if(t.closest&&t.closest('.mo-p')&&t.classList.contains('x')||t.id=='mo-o'){document.getElementById('mo-o').style.display='none';return}
+ if(!/embed=1/.test(location.search)&&(t.closest&&t.closest('.mo-p')&&t.classList.contains('x')||t.id=='mo-o')){document.getElementById('mo-o').style.display='none';return}
  var tr=t.closest&&t.closest('tr.mr');if(tr&&!t.closest('.mo-o')){CUR=R.filter(function(r){return r.i==tr.dataset.i})[0];TAB='tec';document.getElementById('mo-o').style.display='block';drawD()}});
 var SUBN={val:'Valuation',uso:'Uso e crescimento',cap:'Captura de valor',oferta:'Oferta e emissão',seg:'Segurança e desenvolvimento',fund:'Funding',fng:'Medo e Ganância',ls:'Compra/venda',vw:'Baleias vencedoras'};
 var SUBT={vw:"Soma das posições das 60 carteiras de melhor histórico da Hyperliquid. Aqui o sinal é seguido, não contrário: grupo comprado favorece compra, vendido favorece venda.",fund:"Funding é a taxa que compradores e vendedores de contratos perpétuos (futuros sem vencimento) pagam uns aos outros para manter o preço do perpétuo colado ao preço à vista. Positivo = quem está comprado paga quem está vendido (otimismo e alavancagem na compra). Negativo = vendidos pagam comprados (pessimismo). Aparece anualizado para comparar: ≈ 10% ao ano é o normal. Muito acima disso indica compra esticada e risco de liquidações em cascata; negativo por muito tempo pode preceder um repique (short squeeze).",fng:"Índice de 0 a 100 que resume o humor do mercado cripto (volatilidade, volume, redes sociais e dominância do BTC). Abaixo de 25 = medo extremo: vendedores exaustos, historicamente uma boa zona de acumulação. Acima de 75 = ganância extrema: mercado eufórico, risco maior de topo. Aqui é lido de forma contrária.",ls:"Número de contas compradas dividido pelo de contas vendidas na OKX. Acima de 1 = mais contas compradas que vendidas. É um termômetro contrário: extremos de compra (acima de ≈ 2,5) mostram a multidão toda do mesmo lado, e o mercado costuma andar contra a maioria. Conta pessoas, não dinheiro: o varejo tende a ficar comprado."};
@@ -763,6 +763,7 @@ function tipShow(el){TB.textContent=el.dataset.tip;TB.style.display='block';var 
 document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t)tipShow(t);else TB.style.display='none'});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t){if(TB.style.display=='block'&&TB.textContent==t.dataset.tip)TB.style.display='none';else tipShow(t)}else TB.style.display='none'});
 build();
+(function(){var h=decodeURIComponent(location.hash.slice(1));var r=R.filter(function(x){return x.n==h})[0];if(r){CUR=r;TAB='tec';document.getElementById('mo-o').style.display='block';drawD()}})();
 """
 
 

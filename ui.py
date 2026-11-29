@@ -85,6 +85,7 @@ td.fu{animation:fu 1s}td.fd{animation:fd 1s}
 .foot{color:var(--mu);font-size:12px;margin:0 0 18px}
 @media (max-width:700px){.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:11px 12px}.kpi .v{font-size:24px}.kpi .l{font-size:10.5px}h1{font-size:22px}.tx2{display:none}main{padding:14px 10px 50px}th,td{padding:7px 8px}td:first-child,th:first-child{padding-left:12px}}
 .ic,.ng,.sbt{display:none}
+.emb .top{display:none!important}.emb body{padding-left:0!important}.emb main{padding-top:8px;max-width:none}.emb h1{display:none}
 @media (min-width:900px){
 html{--sw:212px}html.col{--sw:62px}
 body{padding-left:var(--sw);transition:padding .15s}
@@ -344,14 +345,18 @@ def _novas_ops():
         return 0
 
 
+ESCONDER_MENU = {"Brasil", "EUA", "Cripto", "Momento", "Opções"}   # abrem pela janela de cada ativo, na página Ativos
+
+
 def cabeca(titulo, paginas, atual):
     agora = dt.datetime.now(BRT)
     n_ops = _novas_ops()
-    ICO = {"Todos": "☰", "Cotações": "≣", "Cripto": "₿", "Brasil": "R$", "EUA": "$", "Opções": "◔", "Dados gerais": "◍", "Oscilações": "↕", "Spread": "⇄", "Mapa": "▦", "Trades": "⇆", "Momento": "◐", "Momento Cripto": "₿", "Baleias": "🐋", "Operações": "⚡", "Carteiras": "🏆", "Baleias TradeFi": "🏛", "Gráficos": "▤"}
+    ICO = {"Todos": "☰", "Ativos": "≣", "Cripto": "₿", "Brasil": "R$", "EUA": "$", "Opções": "◔", "Dados gerais": "◍", "Oscilações": "↕", "Spread": "⇄", "Mapa": "▦", "Trades": "⇆", "Momento": "◐", "Momento Cripto": "₿", "Baleias": "🐋", "Operações": "⚡", "Carteiras": "🏆", "Baleias TradeFi": "🏛", "Gráficos": "▤"}
     GRP = {"Oscilações": "Análises", "Momento Cripto": "Cripto", "Baleias": "Cripto", "Operações": "Cripto", "Carteiras": "Cripto", "Baleias TradeFi": "Cripto", "Gráficos": "Outros"}
     vistos = set()
     nav = ""
     for a, t, _ in paginas:
+        if t in ESCONDER_MENU: continue
         g = GRP.get(t)
         if g and g not in vistos:
             vistos.add(g)
@@ -362,7 +367,7 @@ def cabeca(titulo, paginas, atual):
             f"<title>{titulo} · Monitor</title><meta http-equiv=refresh content=330><meta name=theme-color content='#0a0e16'>"
             "<link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type='image/svg+xml'><link rel=apple-touch-icon href=apple-touch-icon.png>"
             "<meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Monitor>"
-            "<script>try{if(localStorage.sbcol=='1')document.documentElement.classList.add('col')}catch(e){}</script>"
+            "<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('emb');try{if(localStorage.sbcol=='1')document.documentElement.classList.add('col')}catch(e){}</script>"
             f"<style>{CSS}</style></head><body><header class=top><a class=brand href=index.html><span class=logo>◢</span><span class=bn>Monitor</span></a>"
             "<button class=sbt type=button title='Recolher ou expandir o menu' onclick=\"var c=document.documentElement.classList.toggle('col');try{localStorage.sbcol=c?'1':'0'}catch(e){}\">☰</button><nav>"
             f"<a class='{'at' if atual == 'index.html' else ''}' href=index.html title='Início'><i class=ic>⌂</i><span class=t>Início</span></a>{nav}</nav>"

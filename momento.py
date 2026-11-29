@@ -18,7 +18,7 @@ CSS = """
 .mo-n b{font-size:14px}.mo-n small{display:block;color:var(--mu);font-size:11px}
 .sf{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}.sf i{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--mu);opacity:.4}
 .sf.g i{background:#16a34a;opacity:1}.sf.r i{background:#dc2626;opacity:1}.sf.n i{background:#9ca3af;opacity:1}.sf.y i{background:#f59e0b;opacity:1}.rb{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;font-weight:600;color:var(--mu);white-space:nowrap}.sf small{color:var(--mu);font-weight:500;font-size:11px}
-.mo-o{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:50;display:none;overflow:auto;padding:16px}
+.emb .mo-p .x{display:none}.emb .mo-o{padding:0;background:transparent}.emb .mo-p{border:0;max-width:none;padding:6px 2px}.mo-o{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:50;display:none;overflow:auto;padding:16px}
 .mo-p{max-width:1000px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .mo-p h2{margin:0 0 4px;font-size:20px}.mo-p .x{float:right;cursor:pointer;font-size:20px;color:var(--mu);border:0;background:none}
 .mo-tabs{display:flex;gap:6px;margin:10px 0}.mo-tabs button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px;cursor:pointer}.mo-tabs button.on{background:var(--tx);color:var(--bg)}
@@ -62,7 +62,7 @@ function B(v){return v==null?null:v/1e9}
 """
 
 JS = LIB + r"""
-var R=D.rows,SORT={k:'ger',d:-1},FG='',FS='',FQ='',FSIG='';
+var EMB=/embed=1/.test(location.search);var R=D.rows,SORT={k:'ger',d:-1},FG='',FS='',FQ='',FSIG='';
 function ger(r){var v=[];['t1','t2'].forEach(function(k){if(r[k]&&r[k].sc!=null)v.push(r[k].sc)});var t=v.length?v.reduce(function(a,b){return a+b},0)/v.length:null;var P=[[t,.4],[r.fu&&r.fu.sc,.4],[r.an&&r.an.sc,.2]],a=0,w=0;P.forEach(function(p){if(p[0]!=null){a+=p[0]*p[1];w+=p[1]}});return w?a/w:null}
 R.forEach(function(r){r.ger=ger(r)});
 var SET=Array.from(new Set(R.map(function(r){return r.s}).filter(Boolean))).sort();
@@ -80,7 +80,7 @@ document.addEventListener('click',function(e){var t=e.target;
  if(t.dataset&&t.dataset.sg){FSIG=FSIG==t.dataset.sg?'':t.dataset.sg;build();return}
  var th=t.closest('th[data-k]');if(th){var k=th.dataset.k;SORT=SORT.k==k?{k:k,d:-SORT.d}:{k:k,d:k=='n'?1:-1};build();return}
  var tr=t.closest('tr.mr');if(tr){openD(+tr.dataset.i);return}
- if(t.closest('.x')||t.id=='mo-o'){document.getElementById('mo-o').style.display='none'}});
+ if(!EMB&&(t.closest('.x')||t.id=='mo-o')){document.getElementById('mo-o').style.display='none'}});
 document.addEventListener('input',function(e){if(e.target.id=='q'){FQ=e.target.value;var p=e.target.selectionStart;build();var q=document.getElementById('q');q.focus();q.setSelectionRange(p,p)}});
 document.addEventListener('change',function(e){if(e.target.id=='st'){FS=e.target.value;build()}});
 var CUR=null,TAB='tec',LST=0;
@@ -145,6 +145,7 @@ function drawD(){var r=CUR,lst=LST==0?r.t1:r.t2,tabs='';
   line(document.getElementById('c3'),[{v:c.rwd,c:'#4f46e5',l:'RSI diário'},{v:c.rww,c:'#16a34a',l:'RSI semanal'}],{min:0,max:100,d:0,lines:[{y:30,c:'#16a34a'},{y:70,c:'#dc2626'}]})}}
 window.addEventListener('resize',function(){if(document.getElementById('mo-o').style.display=='block')drawD()});
 build();
+(function(){var h=decodeURIComponent(location.hash.slice(1));if(h){var r=R.filter(function(x){return x.n==h||x.b==h})[0];if(r)openD(r.i)}})();
 """
 
 

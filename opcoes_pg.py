@@ -98,6 +98,7 @@ function tipShow(el){TB.textContent=el.dataset.tip;TB.style.display='block';var 
 document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t)tipShow(t);else TB.style.display='none'});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t){if(TB.style.display=='block'&&TB.textContent==t.dataset.tip)TB.style.display='none';else tipShow(t)}else TB.style.display='none'});
 window.addEventListener('resize',function(){var a=dados();if(a&&a.an[JN]){graf1(a);graf2(a)}});
+(function(){var h=decodeURIComponent(location.hash.slice(1));if(h&&D.ativos[h])AT=h})();
 draw();
 """
 
