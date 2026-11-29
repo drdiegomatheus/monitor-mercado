@@ -1,4 +1,4 @@
-"""Página "Cotações": 50 mais negociados de cada mercado separados por setor + aba "Outros ativos" com busca.
+"""Página "Ativos": 50 mais negociados de cada mercado separados por setor + aba "Outros ativos" com busca.
 Lê universo/linhas.json (gerado por universo.py). Só dados factuais; sem recomendação."""
 import html as H
 import json
