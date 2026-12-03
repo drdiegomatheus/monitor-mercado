@@ -1,0 +1,16 @@
+name: historico btc (pontual)
+on:
+  workflow_dispatch:
+    inputs:
+      inicio: {description: "início UTC (AAAA-MM-DDTHH:MM)", default: "2022-11-18T00:00"}
+      fim: {description: "fim UTC", default: "2022-11-25T00:00"}
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 historico_btc.py "${{ inputs.inicio }}" "${{ inputs.fim }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candles
+          path: "*.csv"
