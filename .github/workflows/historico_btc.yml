@@ -10,6 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 historico_btc.py "${{ inputs.inicio }}" "${{ inputs.fim }}"
+      - run: |
+          for f in bitstamp coinbase; do echo "=== CSV $f ==="; cat $f.csv; done
       - uses: actions/upload-artifact@v4
         with:
           name: candles
