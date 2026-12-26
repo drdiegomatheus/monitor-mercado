@@ -1,0 +1,212 @@
+<!doctype html><html lang=pt-br><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1,viewport-fit=cover'><title>Carteiras · Monitor</title><meta http-equiv=refresh content=330><meta name=theme-color content='#0a0e16'><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.svg type='image/svg+xml'><link rel=apple-touch-icon href=apple-touch-icon.png><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Monitor><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('emb');try{if(localStorage.sbcol=='1')document.documentElement.classList.add('col')}catch(e){}</script><style>
+:root{--bg:#f4f6fa;--card:#fff;--card2:#eef1f7;--line:#e2e7f0;--tx:#0f1729;--mu:#6b7690;--ac:#4f46e5;--gr:#16a34a;--rd:#dc2626;
+--grbg:rgba(22,163,74,.14);--rdbg:rgba(220,38,38,.12);--os:#16a34a;--ob:#dc2626;--shadow:0 1px 2px rgba(15,23,41,.06),0 4px 14px rgba(15,23,41,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0e16;--card:#121826;--card2:#1a2234;--line:#222d42;--tx:#e8eefb;--mu:#8793ab;--ac:#8b8cf8;--gr:#34d399;--rd:#f87171;
+--grbg:rgba(52,211,153,.14);--rdbg:rgba(248,113,113,.14);--os:#10b981;--ob:#ef4444;--shadow:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:max(10px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:16px;color:var(--tx);text-decoration:none}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#06b6d4);display:grid;place-items:center;color:#fff;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}nav::-webkit-scrollbar{display:none}
+nav a{padding:6px 12px;border-radius:999px;color:var(--mu);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+nav a:hover{color:var(--tx);background:var(--card2)}nav a.at{background:var(--tx);color:var(--bg)}
+.stamp{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:12px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gr);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gr) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:26px;letter-spacing:-.03em;margin:6px 0 2px}.sub{color:var(--mu);margin:0 0 16px}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--rdbg);border:1px solid color-mix(in srgb,var(--rd) 40%,transparent);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.alert b{color:var(--rd)}.alert .it{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:4px 4px 0 0;font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .l{color:var(--mu);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{background:var(--card2);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600}
+.chip i{font-style:normal;color:var(--mu);font-weight:500;margin-left:4px}
+.mv{display:flex;justify-content:space-between;padding:4px 0;font-weight:600}.mv span:last-child{font-weight:700}
+.up{color:var(--gr)}.dn{color:var(--rd)}.mu{color:var(--mu)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.bar input{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 14px;font-size:14px;outline:none}
+.bar input:focus{border-color:var(--ac)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mu);font-weight:600;font-size:13px;padding:6px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--tx);color:var(--bg)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 18px;box-shadow:var(--shadow);overflow:hidden}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px 10px}
+.sh h2{margin:0;font-size:17px;letter-spacing:-.02em}.sh .m{color:var(--mu);font-size:12.5px}
+.pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.g{background:var(--grbg);color:var(--gr)}.pill.r{background:var(--rdbg);color:var(--rd)}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+th{background:var(--card);color:var(--mu);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:2;padding-left:18px}
+th.so::after{content:" ▲";font-size:9px}th.so.d::after{content:" ▼"}
+td{text-align:right;padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);white-space:nowrap}
+tr:hover td,tr:hover td:first-child{background:var(--card2)}
+td.tk{font-weight:700}
+tr.band td{background:var(--card2);color:var(--mu);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 18px;text-align:left;position:static}
+.r{display:inline-block;min-width:42px;text-align:center;border-radius:8px;padding:2px 7px;font-weight:700}
+.r.os{background:var(--os);color:#fff}.r.lo{background:var(--grbg);color:var(--gr)}.r.hi{background:var(--rdbg);color:var(--rd)}.r.ob{background:var(--ob);color:#fff}
+.var{font-weight:600}.var.up::before{content:"▲ ";font-size:9px}.var.dn::before{content:"▼ ";font-size:9px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:3px}
+.tag.os{background:var(--grbg);color:var(--gr)}.tag.ob{background:var(--rdbg);color:var(--rd)}
+.ext small{color:var(--mu);margin-left:6px;font-size:11px}
+.dia{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:700;font-size:12px}
+.dia.d3{background:var(--rd);color:#fff}.dia.d7{background:#f59e0b;color:#1b1200}.dia.d14{background:rgba(250,204,21,.28)}.dia.d0{color:var(--mu);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:4px 18px 18px}
+.ev{display:flex;gap:12px;align-items:center;background:var(--card2);border-radius:12px;padding:10px 12px}
+.ev .dt{min-width:46px;text-align:center;font-weight:800;font-size:19px;line-height:1.05}.ev .dt small{display:block;font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase}
+.ev .tx{flex:1;font-weight:600}.ev .tx small{display:block;color:var(--mu);font-weight:500}
+details{margin:0 0 18px;color:var(--mu);font-size:13px}summary{cursor:pointer;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:6px 0 20px}
+a.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;color:var(--tx);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+a.tile:hover{transform:translateY(-2px);border-color:var(--ac)}
+a.tile .tt{font-size:20px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+a.tile .tt span{color:var(--mu);font-weight:400}
+a.tile .ln{color:var(--mu);font-size:13px;margin-top:3px}
+a.tile.big{background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;border:0}a.tile.big .ln,a.tile.big .tt span{color:#dbeafe}
+.lvb{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--card2);color:var(--mu)}.lvb.on{background:var(--grbg);color:var(--gr)}
+@keyframes fu{from{background:var(--grbg)}to{background:transparent}}@keyframes fd{from{background:var(--rdbg)}to{background:transparent}}
+td.fu{animation:fu 1s}td.fd{animation:fd 1s}
+.tvw{height:70vh;min-height:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 16px}
+.tvt{margin:0 0 14px;border-radius:12px;overflow:hidden}
+.sy{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sy button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 12px;font-weight:600;font-size:12.5px;cursor:pointer}.sy button.on{background:var(--tx);color:var(--bg)}
+.osc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:4px 18px 18px}.osc .kpi{box-shadow:none;background:var(--card2);border:0}
+.foot{color:var(--mu);font-size:12px;margin:0 0 18px}
+@media (max-width:700px){.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:11px 12px}.kpi .v{font-size:24px}.kpi .l{font-size:10.5px}h1{font-size:22px}.tx2{display:none}main{padding:14px 10px 50px}th,td{padding:7px 8px}td:first-child,th:first-child{padding-left:12px}}
+.ic,.ng,.sbt{display:none}
+.emb .top{display:none!important}.emb body{padding-left:0!important}.emb main{padding-top:8px;max-width:none}.emb h1{display:none}
+@media (min-width:900px){
+html{--sw:212px}html.col{--sw:62px}
+body{padding-left:var(--sw);transition:padding .15s}
+.top{position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:30;flex-direction:column;align-items:stretch;gap:4px;padding:14px 10px;border-right:1px solid var(--line);border-bottom:0;background:var(--card);overflow-y:auto;overflow-x:hidden;backdrop-filter:none;transition:width .15s}
+.brand{padding:2px 6px 10px;white-space:nowrap}
+.sbt{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 6px;border:1px solid var(--line);background:var(--card2);color:var(--mu);border-radius:10px;padding:5px;cursor:pointer;font-size:14px;line-height:1}
+.sbt:hover{color:var(--tx)}
+nav{flex-direction:column;overflow:visible;flex:1;gap:2px}
+nav a{display:flex;align-items:center;gap:11px;border-radius:10px;padding:8px 10px;font-size:13.5px}
+nav a.at{background:var(--tx);color:var(--bg)}
+.bdg{background:#ef4444;color:#fff;border-radius:999px;font-size:10px;font-weight:800;padding:1px 6px;margin-left:auto}html.col .bdg{display:none}.ic{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;font-style:normal;font-weight:800;font-size:13px}
+.ng{display:block;margin:12px 10px 3px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);opacity:.8;white-space:nowrap}
+.stamp{flex-direction:column;align-items:flex-start;gap:3px;padding:10px 8px 0;border-top:1px solid var(--line);font-size:11.5px;white-space:normal}
+.stamp .tx2{display:block}
+html.col .t,html.col .brand .bn,html.col .ng,html.col .stamp span:not(.dot):not(.lvb),html.col .stamp .tx2{display:none}
+html.col .stamp{align-items:center}
+html.col nav a{justify-content:center;padding:8px 0}
+html.col .brand{justify-content:center;padding-left:0;padding-right:0}
+main{max-width:1280px}
+}
+@media print{.top,.bar{display:none}}
+</style></head><body><header class=top><a class=brand href=index.html><span class=logo>◢</span><span class=bn>Monitor</span></a><button class=sbt type=button title='Recolher ou expandir o menu' onclick="var c=document.documentElement.classList.toggle('col');try{localStorage.sbcol=c?'1':'0'}catch(e){}">☰</button><nav><a class='' href=index.html title='Início'><i class=ic>⌂</i><span class=t>Início</span></a><a class='' href='painel.html' title='Todos'><i class=ic>☰</i><span class=t>Todos</span></a><a class='' href='painel_cotacoes.html' title='Ativos'><i class=ic>≣</i><span class=t>Ativos</span></a><a class='' href='painel_opcoes.html' title='Opções'><i class=ic>◔</i><span class=t>Opções</span></a><a class='' href='painel_outros.html' title='Dados gerais'><i class=ic>◍</i><span class=t>Dados gerais</span></a><div class=ng>Análises</div><a class='' href='painel_oscilacoes.html' title='Oscilações'><i class=ic>↕</i><span class=t>Oscilações</span></a><a class='' href='painel_spread.html' title='Spread'><i class=ic>⇄</i><span class=t>Spread</span></a><a class='' href='painel_mapa.html' title='Mapa'><i class=ic>▦</i><span class=t>Mapa</span></a><a class='' href='painel_trades.html' title='Trades'><i class=ic>⇆</i><span class=t>Trades</span></a><a class='' href='painel_momento.html' title='Momento'><i class=ic>◐</i><span class=t>Momento</span></a><div class=ng>Cripto</div><a class='' href='painel_momento_cripto.html' title='Momento Cripto'><i class=ic>₿</i><span class=t>Momento Cripto</span></a><a class='' href='painel_baleias.html' title='Baleias'><i class=ic>🐋</i><span class=t>Baleias</span></a><a class='' href='painel_operacoes.html' title='Operações'><i class=ic>⚡</i><span class=t>Operações</span></a><a class='at' href='painel_carteiras.html' title='Carteiras'><i class=ic>🏆</i><span class=t>Carteiras</span></a><a class='' href='painel_tradefi.html' title='Baleias TradeFi'><i class=ic>🏛</i><span class=t>Baleias TradeFi</span></a><div class=ng>Outros</div><a class='' href='painel_graficos.html' title='Gráficos'><i class=ic>▤</i><span class=t>Gráficos</span></a></nav><div class=stamp><span class=dot></span><span>08:45</span><span id=lv class=lvb title='Tempo real'>5 min</span><span class=tx2>· próxima em <b id=cd>5:00</b></span></div></header><main><style>
+.mo-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.mo-bar button,.mo-bar select,.mo-bar input{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.mo-bar button{cursor:pointer}.mo-bar button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.mo-bar input{min-width:170px;font-weight:400}
+.mo-t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mo-t th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;padding:9px 10px;background:var(--card2);cursor:pointer;white-space:nowrap;user-select:none}
+.mo-t td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);font-size:13px;vertical-align:middle}
+.mo-t tr.mr{cursor:pointer}.mo-t tr.mr:hover td{background:var(--card2)}
+.mo-n b{font-size:14px}.mo-n small{display:block;color:var(--mu);font-size:11px}
+.sf{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}.sf i{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--mu);opacity:.4}
+.sf.g i{background:#16a34a;opacity:1}.sf.r i{background:#dc2626;opacity:1}.sf.n i{background:#9ca3af;opacity:1}.sf.y i{background:#f59e0b;opacity:1}.rb{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;font-weight:600;color:var(--mu);white-space:nowrap}.sf small{color:var(--mu);font-weight:500;font-size:11px}
+.emb .mo-p .x{display:none}.emb .mo-o{padding:0;background:transparent}.emb .mo-p{border:0;max-width:none;padding:6px 2px}.mo-o{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:50;display:none;overflow:auto;padding:16px}
+.mo-p{max-width:1000px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mo-p h2{margin:0 0 4px;font-size:20px}.mo-p .x{float:right;cursor:pointer;font-size:20px;color:var(--mu);border:0;background:none}
+.mo-tabs{display:flex;gap:6px;margin:10px 0}.mo-tabs button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px;cursor:pointer}.mo-tabs button.on{background:var(--tx);color:var(--bg)}
+.mo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.mo-k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}.mo-k small{display:block;color:var(--mu);font-size:10.5px;font-weight:700;text-transform:uppercase}.mo-k b{font-size:15px}
+.mo-c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}.mo-c h4{margin:0 0 4px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}.mo-c canvas{width:100%;height:190px;display:block}
+.mo-soon{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--mu)}
+.mo-note{font-size:12px;color:var(--mu);margin:6px 0}
+
+.mo-h{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:0 0 12px}
+.mo-sec{margin:14px 0 2px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:5px;border-radius:50%;background:var(--line);color:var(--mu);font-size:10px;font-weight:800;cursor:help;vertical-align:middle;text-transform:none;font-style:normal}.tip:hover{background:var(--ac);color:#fff}
+#tipbox{position:fixed;z-index:99;max-width:300px;background:#111827;color:#f9fafb;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;pointer-events:none;white-space:pre-line}
+.mo-k em{display:block;font-style:normal;color:var(--mu);font-size:10.5px;margin-top:1px}
+
+.bl-top{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.bl-top button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.bl-top button.on{background:var(--tx);color:var(--bg)}
+.bl-sel{display:inline-flex;gap:4px;margin-left:auto}.bl-sel button{border:1px solid var(--line);background:var(--card2);color:var(--mu);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer}.bl-sel button.on{background:var(--tx);color:var(--bg)}
+.bl-c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.bl-c h3{margin:0 0 8px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bl-c canvas{width:100%;height:340px;display:block}.bl-c canvas.m{height:300px}
+.bl-n{color:var(--mu);font-size:12px;margin:6px 0 0}
+.bl-t{width:100%;border-collapse:collapse;font-size:12.5px}.bl-t th{text-align:right;font-size:11px;color:var(--mu);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line);cursor:default;background:none;position:static}.bl-t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:none;position:static}
+.bl-t th:first-child,.bl-t td:first-child{text-align:left;position:static;background:none;padding-left:8px}
+.bl-t a{color:var(--ac);text-decoration:none;font-weight:700}
+.lg{color:var(--gr);font-weight:700}.sh2{color:var(--rd);font-weight:700}
+.bl-f{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;align-items:center}.bl-f select,.bl-f input{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:6px 10px;font-size:13px}
+.bl-ev{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}.bl-ev small{color:var(--mu)}
+.bl-sc{overflow-x:auto}
+
+.cw-s{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:800;color:#fff}
+.cw-pos{font-size:11.5px;color:var(--mu);white-space:normal;text-align:left;max-width:260px}
+.cw-sel button{margin-right:4px}
+</style><h1>Carteiras</h1><p class=sub>As grandes carteiras da Hyperliquid que mais acertam, com base nas ordens fechadas dos últimos 30 dias, e como estão posicionadas agora. Passe o mouse no <b>i</b> para ver o que cada item significa.</p><div id=cw></div></main><script>var D={"ts":1798275944.1563642,"rk":[{"a":"0x77eeda199553e33b246e4b4666849b9ad0972902","n":null,"nota":100,"wr":1.0,"fl":99.0,"no":4546,"mg":155.02231295204575,"mp":0,"pnl":704731.4346800008,"dd":0.0,"pior":0,"lp":0.16562822913887768,"at":[["ETH",904,361646,904],["NEAR",1710,169855,1710],["WLD",1020,115822,1020],["ZEC",780,57022,780]],"av":462996,"pa":4150957,"par":true,"pos":[["ETH","long",15227,25,1775],["SOL","long",4789,20,407]],"t":1798275944.1563642},{"a":"0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0","n":null,"nota":100,"wr":0.9014084507042254,"fl":112.7393878622993,"no":142,"mg":11164.124697468751,"mp":905.3800909285713,"pnl":1416332.6400029997,"dd":12620.925283,"pior":1596.522795,"lp":0.7847893896711473,"at":[["xyz:XYZ100",90,726004,90],["BTC",34,586091,23],["ETH",10,83018,7],["SOL",8,21220,8]],"av":218413,"pa":5629026,"par":false,"pos":[["BTC","long",1963440,40,-44273]],"t":1798252877.0472515},{"a":"0x519c721de735f7c9e6146d167852e60d60496a47","n":null,"nota":100,"wr":0.875,"fl":31.57093860981636,"no":16,"mg":248652.70823785712,"mp":55131.999056999986,"pnl":3370873.9172159997,"dd":67324.24086999986,"pior":67324.24086999997,"lp":0.1599424807456865,"at":[["BTC",12,3279471,11],["xyz:ANT",2,86711,2],["xyz:CRCL",2,4692,1]],"av":1135326,"pa":19993658,"par":false,"pos":[["BTC","short",12278500,20,-890628]],"t":1798275944.1563642},{"a":"0x888e000c78b8f1aada5b3c99f880794907b76d77","n":null,"nota":99,"wr":0.7946428571428571,"fl":9.388494948428747,"no":224,"mg":6070.813808196628,"mp":2502.1486492239133,"pnl":965506.0199946999,"dd":52441.270727000025,"pior":13471.885925000002,"lp":0.5264604362708479,"at":[["xyz:SOXS",73,435176,73],["xyz:XYZ100",35,178575,25],["STRK",10,123877,10],["BTC",39,109528,38]],"av":583211,"pa":8442716,"par":true,"pos":[["BTC","long",6139250,40,546708]],"t":1798252877.0472515},{"a":"0xd6478c32d21262416a4b3b992016f8866e110a6b","n":null,"nota":98,"wr":1.0,"fl":99.0,"no":101,"mg":18097.82845149505,"mp":0,"pnl":1827880.6736010006,"dd":0.0,"pior":0,"lp":0.4451710123624215,"at":[["xyz:SOXL",101,1827881,101]],"av":8044548,"pa":2704550,"par":true,"pos":[],"t":1798275944.1563642},{"a":"0xe867fbdad3291530e41530301ecb77693850c78e","n":null,"nota":96,"wr":0.7058823529411765,"fl":30.836759521460912,"no":17,"mg":11473.96503383333,"mp":893.0093988000002,"pnl":133222.533412,"dd":4173.429954000007,"pior":4173.429954000001,"lp":1.0,"at":[["BTC",10,99885,7],["ZEC",7,33338,5]],"av":7701,"pa":52823766,"par":true,"pos":[],"t":1798236801.5098834},{"a":"0xd21d931890d27b6e7e2e668f27931e17698e90f1","n":null,"nota":83,"wr":1.0,"fl":99.0,"no":22,"mg":7077.7307063181825,"mp":0,"pnl":155710.075539,"dd":0.0,"pior":0,"lp":0.7395764323163049,"at":[["VVV",19,121381,19],["BTC",1,23240,1],["HYPE",1,7055,1],["xyz:NVDA",1,4034,1]],"av":4687685,"pa":4549364,"par":false,"pos":[["HYPE","long",2767908,5,277370]],"t":1798252877.0472515},{"a":"0x0ddf9bae2af4b874b96d287a5ad42eb47138a902","n":"Penision Fund","nota":82,"wr":1.0,"fl":99.0,"no":69,"mg":11543.465160130436,"mp":0,"pnl":796499.0960489999,"dd":0.0,"pior":0,"lp":0.3791753092703051,"at":[["BTC",69,796499,69]],"av":26610639,"pa":20457796,"par":true,"pos":[],"t":1798275944.1563642},{"a":"0x007d76eec0ba411ce873a8819df50dd443d967a0","n":null,"nota":79,"wr":0.7058823529411765,"fl":217.46088575382223,"no":17,"mg":40438.883033427504,"mp":446.30241867999996,"pnl":483035.08430773,"dd":1978.3576249999996,"pior":905.654842,"lp":0.09058954659096688,"at":[["BTC",14,483246,11],["@153",3,-211,1]],"av":15570873,"pa":4846229,"par":true,"pos":[],"t":1798252877.0472515},{"a":"0x6859da14835424957a1e6b397d8026b1d9ff7e1e","n":null,"nota":76,"wr":0.5519323671497585,"fl":12.13357568566764,"no":1656,"mg":418.4677371894639,"mp":42.483028375444746,"pnl":350957.10473658965,"dd":2112.84100130992,"pior":2093.17609308,"lp":0.005573476361164702,"at":[["ETH",62,129140,62],["SOL",51,116632,51],["BTC",70,63629,70],["@151",60,23599,60]],"av":2669702,"pa":33015570,"par":true,"pos":[["BTC","short",14738576,35,3785232],["ETH","short",3713583,25,140725],["SOL","short",502719,20,-40383],["HYPE","short",426876,10,-32685]],"t":1798275944.1563642},{"a":"0x0748e296e5a350ec36c8487a1cea406e1b57d4b2","n":null,"nota":73,"wr":0.6,"fl":2.5034317929768495,"no":25,"mg":60300.150193133326,"mp":36130.49316680002,"pnl":543197.3212289996,"dd":138374.3772230001,"pior":93396.27823500005,"lp":0.8598494847855492,"at":[["ADA",1,241072,1],["VVV",5,224454,5],["XRP",2,128908,2],["ZEC",4,-123879,2]],"av":1598998,"pa":12602653,"par":false,"pos":[["BTC","long",1473420,20,-5812],["HYPE","long",691960,10,70153]],"t":1798252877.0472515},{"a":"0x197d43e5a2c36eb3185718c7b30f590ebe2c0c2f","n":null,"nota":65,"wr":0.45098039215686275,"fl":2.6311781540746426,"no":153,"mg":3127.1190946843476,"mp":976.2565741341667,"pnl":133765.66530594998,"dd":24127.77067805,"pior":5856.348533000001,"lp":0.16385964650273466,"at":[["BTC",17,111382,13],["WLFI",4,21402,4],["xyz:ANT",3,21102,3],["VVV",15,19211,12]],"av":102204,"pa":210002,"par":true,"pos":[["BTC","short",1590227,40,-4744],["SOL","short",922177,20,-2459]],"t":1798236801.5098834},{"a":"0x2ec32326e420abe736a4ac74bdc95580219a8469","n":null,"nota":48,"wr":0.7425742574257426,"fl":1.3048433557511623,"no":101,"mg":3807.34324588,"mp":8416.888397499999,"pnl":66711.64510599997,"dd":218212.723684,"pior":57282.374972000005,"lp":1.0,"at":[["xyz:XYZ100",11,142679,11],["xyz:MU",64,141690,63],["BTC",7,-128348,0],["xyz:NVDA",11,-87555,0]],"av":101964,"pa":1388365,"par":false,"pos":[],"t":1798236801.5098834},{"a":"0x9321d8117e73b0c79035f0e87debcfd8dbb1d75a","n":null,"nota":44,"wr":0.08333333333333333,"fl":2.3546209905375663,"no":24,"mg":133134.34902150003,"mp":5140.157455045454,"pnl":153185.2340320001,"dd":112996.573607,"pior":6618.251797999999,"lp":0.6172576556721217,"at":[["HYPE",1,175322,1],["BTC",23,-22137,1]],"av":804353,"pa":6595802,"par":true,"pos":[["SOL","short",1800480,20,-27751],["HYPE","long",1384040,10,185468]],"t":1798275944.1563642},{"a":"0x47472cd62c99b8b5ce7e84e733515133e9aec0bd","n":null,"nota":20,"wr":0.5081129807692307,"fl":1.3931698523069538,"no":3328,"mg":7.3572185251330575,"mp":5.455122606151497,"pnl":3511.0208197299994,"dd":3817.3845450000017,"pior":631.063323,"lp":0.5321814203006465,"at":[["XMR",22,6763,11],["xyz:IREN",62,-3153,1],["xyz:SKHY",91,-2177,29],["xyz:SMSN",357,1240,262]],"av":409473,"pa":438936,"par":true,"pos":[["ETH","long",4751,25,26],["BTC","long",557,40,-9],["HYPE","long",383,10,11],["SOL","short",299,20,5]],"t":1798252877.0472515},{"a":"0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01","n":"Oven Knight","nota":11,"wr":0.5432542535346274,"fl":1.0487385647849479,"no":4173,"mg":14.175328150860167,"mp":16.076611123819518,"pnl":1493.4481160000012,"dd":4414.344896999998,"pior":1048.414686,"lp":0.3161740777206193,"at":[["xyz:SOXL",143,4837,129],["xyz:USAR",26,4631,20],["xyz:XYZ100",71,-2937,0],["xyz:ANT",620,-2501,240]],"av":493045,"pa":1054129,"par":true,"pos":[["HYPE","short",7302,10,2]],"t":1798252877.0472515}],"nq":16,"nc":250,"coins":["BTC","ETH","SOL","HYPE"],"agg":{"BTC":[9576667,28607303,794095433,806370316,4,3],"ETH":[19978,3713583,367049542,389275181,2,1],"SOL":[4789,3225675,89106479,103767627,1,4],"HYPE":[4844291,434178,508590689,369636742,4,2]},"ntop":16,"mark":{"BTC":49130.0,"ETH":1567.5,"ATOM":0.9458,"MATIC":0.37621,"DYDX":0.05393,"SOL":60.0244,"AVAX":5.7464,"BNB":464.18,"APE":0.04955,"OP":0.06386,"LTC":41.702,"ARB":0.10578,"DOGE":0.049301,"INJ":5.1945,"SUI":0.57554,"kPEPE":0.003895,"CRV":0.13863,"LDO":0.21715,"LINK":7.8157,"STX":0.18272,"RNDR":6.8952,"CFX":0.029539,"FTM":0.71688,"GMX":6.8995,"SNX":0.11576,"XRP":0.80485,"BCH":185.59,"APT":0.3436,"AAVE":94.253,"COMP":10.041,"MKR":1831.5,"WLD":0.25969,"FXS":0.65538,"HPOS":0.041873,"RLB":0.071,"UNIBOT":7.636,"YGG":0.018015,"TRX":0.28591,"kSHIB":0.003159,"UNI":4.3964,"SEI":0.030519,"RUNE":0.48025,"OX":0.007459,"FRIEND":4.72,"SHIA":0.000621,"CYBER":1.0415,"ZRO":0.61945,"BLZ":0.070043,"DOT":0.53752,"BANANA":2.4184,"TRB":12.109,"FTT":0.32243,"LOOM":0.071161,"OGN":0.055683,"RDNT":0.018328,"ARK":0.10667,"BNT":0.38287,"CANTO":0.066,"REQ":0.15473,"BIGTIME":0.004046,"KAS":0.024216,"ORBS":0.01939,"BLUR":0.002852,"TIA":0.24275,"BSV":13.9525,"ADA":0.12755,"TON":1.8014,"MINA":0.036607,"POLYX":0.02285,"GAS":0.90533,"PENDLE":0.94724,"STG":0.15387,"FET":0.079595,"STRAX":1.5829,"NEAR":2.2385,"MEME":0.000368,"ORDI":2.221,"BADGER":0.88823,"NEO":1.4025,"ZEN":3.2799,"FIL":0.43606,"PYTH":0.040804,"SUSHI":0.13336,"ILV":12.118,"IMX":0.07149,"kBONK":0.001954,"GMT":0.00437,"SUPER":0.09865,"USTC":0.007534,"NFTI":6.5609,"JUP":0.195874,"kLUNC":0.035865,"RSR":0.000983,"GALA":0.000874,"JTO":0.16956,"NTRN":0.1238,"ACE":0.0611,"MAV":0.015456,"WIF":0.11272,"CAKE":1.516,"PEOPLE":0.004211,"ENS":2.9195,"ETC":4.8703,"XAI":0.00441,"MANTA":0.03131,"UMA":0.21478,"ONDO":0.15448,"ALT":0.003862,"ZETA":0.02228,"DYM":0.00794,"MAVIA":0.03725,"W":0.00654,"PANDORA":3026.3,"STRK":0.06101,"PIXEL":0.024027,"AI":0.12555,"TAO":172.29,"AR":2.037,"MYRO":0.015813,"kFLOKI":0.015262,"BOME":0.000426,"ETHFI":0.35094,"ENA":0.127624,"MNT":0.20158,"TNSR":0.01262,"SAGA":0.01061,"MERL":0.026441,"HBAR":0.04653,"POPCAT":0.022944,"OMNI":4.1915,"EIGEN":0.07,"REZ":0.002361,"NOT":0.000304,"TURBO":0.000467,"BRETT":0.002699,"IO":0.07151,"ZK":0.006073,"BLAST":0.000456,"LISTA":0.12466,"MEW":0.00064,"RENDER":1.0245,"kDOGS":0.13659,"POL":0.056082,"CATI":0.082821,"CELO":0.050706,"HMSTR":0.000102,"SCR":0.04737,"NEIROETH":0.01808,"kNEIRO":0.04004,"GOAT":0.009834,"MOODENG":0.02433,"GRASS":0.30624,"PURR":0.075522,"PNUT":0.01114,"XLM":0.11497,"CHILLGUY":0.012699,"SAND":0.028552,"IOTA":0.024208,"ALGO":0.10573,"HYPE":69.215,"ME":0.03526,"MOVE":0.00517,"VIRTUAL":0.32059,"PENGU":0.003276,"USUAL":0.01002,"FARTCOIN":0.06692,"AI16Z":0.06157,"AIXBT":0.010904,"ZEREBRO":0.032083,"BIO":0.012669,"GRIFFAIN":0.008742,"SPX":0.26485,"S":0.025721,"MORPHO":1.56043,"TRUMP":0.75561,"MELANIA":0.04313,"ANIME":0.002038,"VINE":0.007518,"VVV":32.71,"JELLY":0.037555,"BERA":0.0671,"TST":0.017491,"LAYER":0.035147,"IP":0.31703,"OM":0.06527,"KAITO":0.11075,"NIL":0.035134,"PAXG":3614.0,"PROMPT":0.03661,"BABY":0.004922,"WCT":0.022939,"HYPER":0.031838,"ZORA":0.003787,"INIT":0.24805,"DOOD":0.001412,"LAUNCHCOIN":0.060367,"NXPC":0.10437,"SOPH":0.000578,"RESOLV":0.007833,"SYRUP":0.068927,"PUMP":0.003099,"PROVE":0.10216,"YZY":0.31107,"XPL":0.024189,"WLFI":0.006561,"LINEA":0.001622,"SKY":0.043061,"ASTER":0.39845,"AVNT":0.053169,"STBL":0.013665,"0G":0.07154,"HEMI":0.002141,"APEX":0.12457,"2Z":0.013989,"ZEC":801.6542,"MON":0.008715,"MET":0.15952,"MEGA":0.037177,"CC":0.091122,"ICP":1.4184,"AERO":0.41201,"STABLE":0.012662,"FOGO":0.001542,"LIT":2.5953,"XMR":400.2,"AXS":0.54067,"DASH":29.755,"SKR":0.008934,"AZTEC":0.008056,"CHIP":0.019312,"GRAM":0.723729,"CASHCAT":0.047647,"PONS":0.13164,"USELESS":0.127822,"XTEN":0.172761}};
+function f1(v,d){return(v==null||v!==v)?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})}
+function sg(v,d){return v==null?'–':(v>=0?'+':'−')+f1(Math.abs(v),d)}
+function sf(t){if(!t||t.sc==null)return'<span class="sf"><i></i>–</span>';var c=t.sc>=6.5?'g':(t.sc<=3.5?'r':'n');return'<span class="sf '+c+'"><i></i>'+f1(t.sc,1)+'<small>'+(c=='g'?'nota alta':c=='r'?'nota baixa':'nota média')+'</small></span>'}
+var TRN={'Alta':['g','tendência de alta','acima das duas MM200'],'Correção':['y','tendência mista','acima da MM200 semanal, abaixo da diária'],'Repique':['y','tendência mista','acima da MM200 diária, abaixo da semanal'],'Baixa':['r','tendência de baixa','abaixo das duas MM200']};
+function rsib(t){if(!t||t.rw==null)return'';return t.rw>=70?'<span class=rb title="RSI semanal acima de 70">RSI sem. '+f1(t.rw,0)+' ≥ 70</span>':t.rw<=30?'<span class=rb title="RSI semanal abaixo de 30">RSI sem. '+f1(t.rw,0)+' ≤ 30</span>':''}
+function tf(t){if(!t||!TRN[t.rg])return'<span class="sf"><i></i>–</span>';var x=TRN[t.rg];return'<span class="sf '+x[0]+'" title="'+x[2]+'"><i></i><small>'+x[1]+'</small></span>'+rsib(t)}
+function line(cv,series,opt){var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;var g=cv.getContext('2d');g.scale(dpr,dpr);
+ var all=[];series.forEach(function(s){s.v.forEach(function(x){if(x!=null)all.push(x)})});if(opt.lines)opt.lines.forEach(function(l){all.push(l.y)});
+ var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(opt.min!=null)mn=opt.min;if(opt.max!=null)mx=opt.max;var pd=(mx-mn)*.06||1;if(opt.min==null)mn-=pd;if(opt.max==null)mx+=pd;
+ var n=series[0].v.length,pl=8,pr=52,pt=8,pb=18,cs=getComputedStyle(document.body),mu=cs.getPropertyValue('--mu')||'#888',ln=cs.getPropertyValue('--line')||'#ddd';
+ function X(i){return pl+(W-pl-pr)*i/(n-1)}function Y(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn))}
+ g.font='10px system-ui';g.fillStyle=mu;g.strokeStyle=ln;g.lineWidth=1;
+ for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4,y=Y(v);g.beginPath();g.moveTo(pl,y);g.lineTo(W-pr,y);g.stroke();g.fillText(f1(v,opt.d==null?2:opt.d),W-pr+4,y+3)}
+ if(opt.lines)opt.lines.forEach(function(l){var y=Y(l.y);g.setLineDash([4,3]);g.strokeStyle=l.c;g.beginPath();g.moveTo(pl,y);g.lineTo(W-pr,y);g.stroke();g.setLineDash([])});
+ series.forEach(function(s){g.beginPath();g.strokeStyle=s.c;g.lineWidth=s.w||1.5;var st=false;s.v.forEach(function(x,i){if(x==null){st=false;return}if(!st){g.moveTo(X(i),Y(x));st=true}else g.lineTo(X(i),Y(x))});g.stroke()});
+ g.fillStyle=mu;if(opt.dates){[0,Math.floor(n/2),n-1].forEach(function(i){var d=new Date(opt.dates[i]*864e5);g.textAlign=i==0?'left':i==n-1?'right':'center';g.fillText(d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}),i==0?pl:i==n-1?W-pr:X(i),H-4)});g.textAlign='left'}
+ var lg=0;series.forEach(function(s){if(s.l){g.fillStyle=s.c;g.fillText('● '+s.l,pl+lg,pt+8);lg+=s.l.length*6+22}})}
+
+function bars(cv,labels,series,opt){var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;var g=cv.getContext('2d');g.scale(dpr,dpr);
+ var all=[0];series.forEach(function(s){s.v.forEach(function(x){if(x!=null)all.push(x)})});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(mx==mn)mx=mn+1;
+ var n=labels.length,pl=8,pr=56,pt=16,pb=18,cs=getComputedStyle(document.body),mu=cs.getPropertyValue('--mu')||'#888',ln=cs.getPropertyValue('--line')||'#ddd';
+ function Y(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn))}g.font='10px system-ui';g.fillStyle=mu;g.strokeStyle=ln;
+ for(var k=0;k<=3;k++){var v=mn+(mx-mn)*k/3,y=Y(v);g.beginPath();g.moveTo(pl,y);g.lineTo(W-pr,y);g.stroke();g.fillText((opt.f||f1)(v),W-pr+4,y+3)}
+ var bw=(W-pl-pr)/n,m=series.length,w=bw*.8/m;
+ series.forEach(function(s,j){g.fillStyle=s.c;s.v.forEach(function(x,i){if(x==null)return;var x0=pl+i*bw+bw*.1+j*w,y0=Y(0),y1=Y(x);g.fillRect(x0,Math.min(y0,y1),w,Math.abs(y1-y0)||1)})});
+ g.fillStyle=mu;g.textAlign='center';labels.forEach(function(l,i){if(n<=8||i%2==n%2)g.fillText(l,pl+i*bw+bw/2,H-4)});g.textAlign='left';
+ var lg=0;series.forEach(function(s){g.fillStyle=s.c;g.fillText('● '+s.l,pl+lg,10);lg+=s.l.length*6+22})}
+function M(v){if(v==null)return'–';var a=Math.abs(v);return a>=1e9?f1(v/1e9,1)+' bi':a>=1e6?f1(v/1e6,0)+' mi':f1(v/1e3,0)+' mil'}
+function B(v){return v==null?null:v/1e9}
+
+var SORT='nota',Q='';
+function usd(v){return v==null?'–':'US$ '+M(v)}
+function sh(a){return a.slice(0,6)+'…'+a.slice(-4)}
+function nm(a,n){return '<a href="https://hypurrscan.io/address/'+a+'" target=_blank rel=noopener>'+(n?n:sh(a))+'</a>'}
+function tp(t){return '<span class=tip data-tip="'+t.replace(/"/g,'&quot;')+'">i</span>'}
+function cor(n){return n>=75?'#10b981':n>=55?'#84cc16':n>=40?'#f59e0b':'#ef4444'}
+function pc(v,d){return f1(v*100,d==null?0:d)+'%'}
+function posic(){var h='<div class=bl-sc><table class=bl-t><thead><tr><th>Ativo</th><th>Vencedoras: long</th><th>Vencedoras: short</th><th>Saldo vencedoras'+tp('Porcentagem do total das vencedoras que está comprada menos vendida. +100% = só long, −100% = só short.')+'</th><th>Saldo demais baleias</th><th>Leitura'+tp('Compara o que as carteiras de melhor histórico fazem com o resto das baleias. Se divergem, o sinal das vencedoras costuma ser o mais relevante; se concordam, a aposta está consensual.')+'</th></tr></thead><tbody>';
+ D.coins.forEach(function(c){var g=D.agg[c],v=g[0]+g[1],o=g[2]+g[3],sv=v?(g[0]-g[1])/v:0,so=o?(g[2]-g[3])/o:0,l;
+  if(v<1e6)l='poucas vencedoras posicionadas';else if(Math.abs(sv)<.15)l='vencedoras neutras';else l='vencedoras '+(sv>0?'compradas':'vendidas')+(Math.abs(so)>=.15&&(sv>0)!=(so>0)?' · <b>divergem</b> do resto':(Math.abs(so)>=.15?' · alinhadas com o resto':' · resto neutro'));
+  h+='<tr><td><b>'+c+'</b></td><td class=lg>'+usd(g[0])+' <small>('+g[4]+')</small></td><td class=sh2>'+usd(g[1])+' <small>('+g[5]+')</small></td><td class='+(sv>=0?'lg':'sh2')+'>'+(sv>=0?'+':'')+pc(sv)+'</td><td class='+(so>=0?'lg':'sh2')+'>'+(o?(so>=0?'+':'')+pc(so):'–')+'</td><td style="text-align:left">'+l+'</td></tr>'});
+ return h+'</tbody></table></div>'}
+function tabela(){var R=D.rk.filter(function(r){return!Q||(r.a+(r.n||'')).toLowerCase().indexOf(Q)>=0}).slice();
+ R.sort(function(a,b){return SORT=='nota'?b.nota-a.nota:SORT=='wr'?b.wr-a.wr:SORT=='fl'?b.fl-a.fl:b.pnl-a.pnl});
+ var h='<div class=bl-f><input id=fq placeholder="Buscar carteira" size=20><span class=bl-sel>'+[['nota','Nota'],['wr','Acerto'],['fl','Fator de lucro'],['pnl','PnL 30d']].map(function(s){return'<button data-s='+s[0]+' class="'+(s[0]==SORT?'on':'')+'">'+s[1]+'</button>'}).join('')+'</span></div>';
+ h+='<div class=bl-sc><table class=bl-t><thead><tr><th>Carteira</th><th>Nota'+tp('0 a 100. Combina fator de lucro (30%), taxa de acerto (25%), retorno sobre a conta (20%) e controle de queda (25%). Só entram carteiras com pelo menos 15 ordens fechadas em 30 dias, lucro no mês e lucro total positivo.')+'</th><th>Acerto'+tp('Porcentagem das ordens de fechamento que terminaram no lucro, já descontando as taxas. Sozinha engana: quem ganha pouco muitas vezes e perde muito de vez em quando também tem acerto alto. Veja junto com o fator de lucro.')+'</th><th>Fator de lucro'+tp('Soma dos ganhos dividida pela soma das perdas. Acima de 1 lucra; acima de 2 é muito bom. 99 = sem perdas no período.')+'</th><th>Ordens</th><th>Ganho médio</th><th>Perda média</th><th>PnL 30d</th><th>Queda máx.'+tp('Maior queda acumulada do resultado dentro dos 30 dias, do pico ao fundo. Quanto menor em relação ao lucro, mais consistente.')+'</th><th>Conta</th><th>Posição agora</th></tr></thead><tbody>';
+ R.slice(0,60).forEach(function(r){var ps=r.pos.map(function(p){return'<span class='+(p.length&&p[1]=='long'?'lg':'sh2')+'>'+p[0]+' '+p[1]+' '+M(p[2])+' '+(p[3]?p[3]+'×':'')+'</span>'}).join(' · ')||'sem posição';
+  h+='<tr><td>'+nm(r.a,r.n)+'</td><td><span class=cw-s style="background:'+cor(r.nota)+'">'+r.nota+'</span></td><td>'+pc(r.wr)+'</td><td>'+(r.fl>=99?'∞':f1(r.fl,2))+'</td><td>'+r.no+(r.par?'+':'')+'</td><td class=lg>'+usd(r.mg)+'</td><td class=sh2>−'+usd(r.mp)+'</td><td class=lg>+'+usd(r.pnl)+'</td><td>'+usd(r.dd)+'</td><td>'+usd(r.av)+'</td><td class=cw-pos>'+ps+'</td></tr>'});
+ return h+'</tbody></table></div>'}
+function draw(){var q=D.rk,tot=D.rk.slice(0,D.ntop),av=tot.length?tot.reduce(function(s,r){return s+r.wr},0)/tot.length:0,fl=tot.length?tot.reduce(function(s,r){return s+Math.min(r.fl,5)},0)/tot.length:0;
+ var h='<div class=mo-h>'+
+ '<div class=mo-k><small>Carteiras analisadas'+tp('Carteiras grandes com lucro no mês e no total, das quais lemos o histórico de ordens dos últimos 30 dias.')+'</small><b>'+D.nc+'</b><em>'+D.nq+' qualificadas</em></div>'+
+ '<div class=mo-k><small>Grupo vencedor'+tp('As '+D.ntop+' carteiras com maior nota. É o grupo usado na comparação de posicionamento abaixo.')+'</small><b>'+D.ntop+'</b><em>maiores notas</em></div>'+
+ '<div class=mo-k><small>Acerto médio do grupo</small><b>'+pc(av)+'</b><em>ordens no lucro</em></div>'+
+ '<div class=mo-k><small>Fator de lucro médio</small><b>'+f1(fl,2)+'</b><em>ganhos ÷ perdas</em></div></div>';
+ h+='<div class=bl-c><h3>Como as vencedoras estão posicionadas'+tp('Soma das posições abertas hoje pelas carteiras do grupo vencedor, ativo por ativo, comparada com as demais baleias. Mostra se quem vem acertando está comprado ou vendido.')+'</h3>'+posic()+'<div class=bl-n>Histórico recente não garante resultado futuro; carteiras que ganham muito costumam assumir muito risco, por isso a nota inclui a queda máxima.</div></div>';
+ h+='<div class=bl-c><h3>Ranking das carteiras vencedoras · últimos 30 dias</h3>'+tabela()+'</div>';
+ document.getElementById('cw').innerHTML=h;var fq=document.getElementById('fq');fq.value=Q;
+ fq.oninput=function(){Q=fq.value.toLowerCase();var p=fq.selectionStart;draw();var z=document.getElementById('fq');z.focus();z.setSelectionRange(p,p)};
+ document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){SORT=b.dataset.s;draw()}})}
+var TB=document.createElement('div');TB.id='tipbox';document.body.appendChild(TB);
+function tipShow(el){TB.textContent=el.dataset.tip;TB.style.display='block';var r=el.getBoundingClientRect(),w=TB.offsetWidth,h=TB.offsetHeight,x=Math.min(Math.max(8,r.left-8),innerWidth-w-8),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);TB.style.left=x+'px';TB.style.top=y+'px'}
+document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t)tipShow(t);else TB.style.display='none'});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tip');if(t){if(TB.style.display=='block'&&TB.textContent==t.dataset.tip)TB.style.display='none';else tipShow(t)}else TB.style.display='none'});
+draw();
+</script></body></html>
